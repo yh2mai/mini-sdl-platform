@@ -1,0 +1,15 @@
+# Ignore generated secrets
+secrets.yaml
+.secrets.env
+
+# Ignore environment-specific overrides
+*.local.yaml
+*.override.yaml
+
+# Ignore temporary files
+*.tmp
+*.bak
+*~
+
+# Ignore kubectl output
+*.log

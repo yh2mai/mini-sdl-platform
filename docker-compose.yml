@@ -1,0 +1,224 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mini_sdl_platform
+      POSTGRES_USER: sdl_user
+      POSTGRES_PASSWORD: sdl_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sdl_user -d mini_sdl_platform"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis for Airflow and caching
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # Backend API Server
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      # Database Configuration
+      DATABASE_URL: postgresql://sdl_user:sdl_password@postgres:5432/mini_sdl_platform
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: mini_sdl_platform
+      DB_USER: sdl_user
+      DB_PASSWORD: sdl_password
+      
+      # Redis Configuration
+      REDIS_URL: redis://redis:6379/0
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      
+      # Airflow Configuration
+      AIRFLOW_URL: http://airflow-webserver:8080
+      
+      # Application Configuration
+      API_HOST: 0.0.0.0
+      API_PORT: 8000
+      LOG_LEVEL: INFO
+      ENVIRONMENT: development
+      
+      # Security Configuration
+      SECRET_KEY: your-secret-key-change-in-production
+      CORS_ORIGINS: "http://localhost:3000,http://frontend"
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Airflow Database Initialization
+  airflow-init:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.airflow
+    environment:
+      # Airflow Core Configuration
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql://sdl_user:sdl_password@postgres:5432/mini_sdl_platform
+      AIRFLOW__CORE__FERNET_KEY: 'xXF0sYIu8ZgHfsWyq55paNVaOdq217gdWbuUO8rYCN4='
+      AIRFLOW__WEBSERVER__SECRET_KEY: 'your-secret-key-here-change-in-production'
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+      
+      # Airflow Webserver Configuration
+      AIRFLOW__WEBSERVER__EXPOSE_CONFIG: 'true'
+      AIRFLOW__WEBSERVER__RBAC: 'true'
+      
+      # Logging Configuration
+      AIRFLOW__LOGGING__LOGGING_LEVEL: INFO
+      
+      # Security Configuration (Development Mode - Authentication Disabled)
+      AIRFLOW__WEBSERVER__AUTHENTICATE: 'false'
+      AIRFLOW__API__AUTH_BACKENDS: 'airflow.api.auth.backend.session'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: >
+      bash -c "
+        airflow db init &&
+        airflow users create --username admin --firstname Admin --lastname User --role Admin --email admin@example.com --password admin || true
+      "
+
+  # Airflow Webserver
+  airflow-webserver:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.airflow
+    restart: unless-stopped
+    environment:
+      # Airflow Core Configuration
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql://sdl_user:sdl_password@postgres:5432/mini_sdl_platform
+      AIRFLOW__CORE__FERNET_KEY: 'xXF0sYIu8ZgHfsWyq55paNVaOdq217gdWbuUO8rYCN4='
+      AIRFLOW__WEBSERVER__SECRET_KEY: 'your-secret-key-here-change-in-production'
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+      
+      # Airflow Webserver Configuration
+      AIRFLOW__WEBSERVER__EXPOSE_CONFIG: 'true'
+      AIRFLOW__WEBSERVER__RBAC: 'true'
+      AIRFLOW__WEBSERVER__WEB_SERVER_PORT: 8080
+      
+      # Logging Configuration
+      AIRFLOW__LOGGING__LOGGING_LEVEL: INFO
+      
+      # Security Configuration (Development Mode - Authentication Disabled)
+      AIRFLOW__WEBSERVER__AUTHENTICATE: 'false'
+      AIRFLOW__API__AUTH_BACKENDS: 'airflow.api.auth.backend.session'
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+    volumes:
+      - ./backend/workflows:/opt/airflow/dags
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    command: ["airflow", "webserver"]
+
+  # Airflow Scheduler
+  airflow-scheduler:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.airflow
+    restart: unless-stopped
+    environment:
+      # Airflow Core Configuration
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql://sdl_user:sdl_password@postgres:5432/mini_sdl_platform
+      AIRFLOW__CORE__FERNET_KEY: 'xXF0sYIu8ZgHfsWyq55paNVaOdq217gdWbuUO8rYCN4='
+      AIRFLOW__WEBSERVER__SECRET_KEY: 'your-secret-key-here-change-in-production'
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+      
+      # Scheduler Configuration
+      AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL: 300
+      AIRFLOW__SCHEDULER__CATCHUP_BY_DEFAULT: 'false'
+      
+      # Logging Configuration
+      AIRFLOW__LOGGING__LOGGING_LEVEL: INFO
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+    volumes:
+      - ./backend/workflows:/opt/airflow/dags
+    healthcheck:
+      test: ["CMD-SHELL", "airflow jobs check --job-type SchedulerJob --hostname $(hostname)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    command: ["airflow", "scheduler"]
+
+  # Frontend React Application
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        REACT_APP_API_URL: http://localhost:3000/api
+        REACT_APP_WS_URL: ws://localhost:3000/ws
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_started
+    environment:
+      # React App Configuration
+      REACT_APP_API_URL: http://localhost:3000/api
+      REACT_APP_WS_URL: ws://localhost:3000/ws
+      REACT_APP_ENVIRONMENT: development
+      
+      # Nginx Configuration
+      NGINX_HOST: localhost
+      NGINX_PORT: 80
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  postgres_data:

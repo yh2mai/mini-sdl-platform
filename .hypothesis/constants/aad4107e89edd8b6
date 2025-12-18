@@ -1,0 +1,4 @@
+# file: C:\Users\Michael\AppData\Roaming\Python\Python313\site-packages\skopt\sampler\lhs.py
+# hypothesis_version: 6.148.7
+
+[1e-08, 2.0, 1000, 'centered', 'classic', 'correlation', 'euclidean', 'maximin', 'normalize', 'ratio']

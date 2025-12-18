@@ -1,0 +1,4 @@
+# file: C:\Users\Michael\AppData\Roaming\Python\Python313\site-packages\skopt\optimizer\optimizer.py
+# hypothesis_version: 6.148.7
+
+[0.0, 1e-08, 1.0, 10000, ',', ', ', 'EI', 'EIps', 'LCB', 'MES', 'Optimizer', 'PI', 'PIps', 'PVRS', '_next_x', 'args', 'auto', 'cl_max', 'cl_mean', 'cl_min', 'eta', 'function', 'gains_', 'got %s', 'gp', 'gp_hedge', 'ignore', 'lbfgs', 'n_jobs', 'n_points', 'n_restarts_optimizer', 'next_xs_', 'ps', 'random', 'sampling', 'self']

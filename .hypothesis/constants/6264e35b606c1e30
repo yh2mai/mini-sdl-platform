@@ -1,0 +1,4 @@
+# file: C:\Users\Michael\AppData\Roaming\Python\Python313\site-packages\skopt\space\space.py
+# hypothesis_version: 6.148.7
+
+[0.0, 1.0, 10000, ',\n       ', '...', '; ', 'Space([{}])', 'X_%d', 'base', 'categorical', 'float', 'float16', 'float32', 'float64', 'from_df', 'identity', 'int', 'int16', 'int32', 'int64', 'int8', 'integer', 'label', 'log-uniform', 'name', 'normalize', 'onehot', 'prior', 'rb', 'real', 'string', 'tolist', 'transform', 'uint16', 'uint32', 'uint64', 'uint8', 'uniform']

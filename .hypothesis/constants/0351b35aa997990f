@@ -1,0 +1,4 @@
+# file: C:\Users\Michael\AppData\Roaming\Python\Python313\site-packages\skopt\utils.py
+# hypothesis_version: 6.148.7
+
+[0.01, 1.0, 2.5, 1000.0, 100, 100000, 'DUMMY', 'ET', 'GBRT', 'GP', 'RF', 'args', 'dump', 'func', 'gaussian', 'grid', 'halton', 'hammersly', 'kernel', 'lhs', 'load', 'n_jobs', 'normalize', 'onehot', 'quantile', 'random', 'sobol']

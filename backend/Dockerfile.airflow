@@ -1,0 +1,23 @@
+FROM apache/airflow:2.7.3-python3.11
+
+USER root
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    postgresql-client \
+    && rm -rf /var/lib/apt/lists/*
+
+USER airflow
+
+# Copy requirements and install additional Python packages
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+
+# Copy DAGs and plugins
+COPY workflows/ /opt/airflow/dags/
+COPY . /opt/airflow/
+
+# Set environment variables
+ENV AIRFLOW__CORE__DAGS_FOLDER=/opt/airflow/dags
+ENV AIRFLOW__CORE__PLUGINS_FOLDER=/opt/airflow/plugins

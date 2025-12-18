@@ -1,0 +1,4 @@
+# file: G:\mini-sdl-spec\backend\monitoring\performance.py
+# hypothesis_version: 6.148.7
+
+[0.0, 10.0, 20.0, 100, 1000, 'Z', 'active_experiments', 'bottlenecks', 'count', 'duration_ms', 'duration_seconds', 'end_time', 'experiment_duration', 'experiment_id', 'max', 'mean', 'median', 'metadata', 'min', 'operation_name', 'percent_of_total', 'phase', 'phase_breakdown', 'phase_statistics', 'phases', 'start_time', 'stdev', 'total_duration_ms', 'total_experiments']

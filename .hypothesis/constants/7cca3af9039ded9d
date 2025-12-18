@@ -1,0 +1,4 @@
+# file: C:\Users\Michael\AppData\Roaming\Python\Python313\site-packages\skopt\searchcv.py
+# hypothesis_version: 6.148.7
+
+['2*n_jobs', '_optim_results', 'deprecated', 'dimensions', 'mean_test_score', 'min', 'raise', 'random_state', 'test', 'train']

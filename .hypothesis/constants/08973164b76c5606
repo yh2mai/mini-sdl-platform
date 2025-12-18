@@ -1,0 +1,4 @@
+# file: C:\Users\Michael\AppData\Roaming\Python\Python313\site-packages\skopt\optimizer\forest.py
+# hypothesis_version: 6.148.7
+
+[0.01, 1.96, 100, 10000, 'EI', 'ET', 'random', 'sampling']

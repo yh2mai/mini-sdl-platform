@@ -1,0 +1,41 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mini-sdl-config
+  namespace: mini-sdl-platform
+  labels:
+    app: mini-sdl-platform
+data:
+  # Database Configuration
+  DB_HOST: "postgres-service"
+  DB_PORT: "5432"
+  DB_NAME: "mini_sdl_platform"
+  
+  # Redis Configuration
+  REDIS_HOST: "redis-service"
+  REDIS_PORT: "6379"
+  
+  # Airflow Configuration
+  AIRFLOW_URL: "http://airflow-webserver-service:8080"
+  AIRFLOW__CORE__EXECUTOR: "LocalExecutor"
+  AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+  AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+  AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "false"
+  AIRFLOW__WEBSERVER__RBAC: "true"
+  AIRFLOW__WEBSERVER__WEB_SERVER_PORT: "8080"
+  AIRFLOW__WEBSERVER__AUTHENTICATE: "true"
+  AIRFLOW__WEBSERVER__AUTH_BACKEND: "airflow.auth.backends.password_auth"
+  AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL: "300"
+  AIRFLOW__SCHEDULER__CATCHUP_BY_DEFAULT: "false"
+  AIRFLOW__LOGGING__LOGGING_LEVEL: "INFO"
+  
+  # Application Configuration
+  API_HOST: "0.0.0.0"
+  API_PORT: "8000"
+  LOG_LEVEL: "INFO"
+  ENVIRONMENT: "production"
+  
+  # Frontend Configuration
+  REACT_APP_ENVIRONMENT: "production"
+  NGINX_HOST: "localhost"
+  NGINX_PORT: "80"

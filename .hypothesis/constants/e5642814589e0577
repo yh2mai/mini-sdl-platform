@@ -1,0 +1,4 @@
+# file: C:\Users\Michael\AppData\Roaming\Python\Python313\site-packages\skopt\callbacks.py
+# hypothesis_version: 6.148.7
+
+['Evaluating function', 'Evaluation done', 'Time taken: %0.4f', 'base_estimator', 'ended', 'max_std:', 'min_std:', 'num_models:', 'started', 'x0', 'y0']

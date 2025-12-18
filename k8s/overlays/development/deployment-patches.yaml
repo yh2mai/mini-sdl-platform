@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  template:
+    spec:
+      containers:
+      - name: backend
+        env:
+        - name: CORS_ORIGINS
+          value: "http://localhost:3000,http://localhost:8000,*"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+spec:
+  template:
+    spec:
+      containers:
+      - name: frontend
+        env:
+        - name: REACT_APP_API_URL
+          value: "http://localhost:8000"
+        - name: REACT_APP_WS_URL
+          value: "ws://localhost:8000/ws"

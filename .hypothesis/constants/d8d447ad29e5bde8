@@ -1,0 +1,4 @@
+# file: C:\Users\Michael\AppData\Roaming\Python\Python313\site-packages\skopt\optimizer\__init__.py
+# hypothesis_version: 6.148.7
+
+['Optimizer', 'base_minimize', 'dummy_minimize', 'forest_minimize', 'gbrt_minimize', 'gp_minimize']

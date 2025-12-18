@@ -1,0 +1,103 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: mini-sdl-platform
+
+bases:
+  - ../../
+
+namePrefix: prod-
+
+commonLabels:
+  environment: production
+
+# Production-specific configuration
+configMapGenerator:
+  - name: mini-sdl-config
+    behavior: merge
+    literals:
+      - LOG_LEVEL=WARNING
+      - ENVIRONMENT=production
+      - AIRFLOW__LOGGING__LOGGING_LEVEL=WARNING
+      - AIRFLOW__WEBSERVER__EXPOSE_CONFIG=false
+
+# Increase replicas for production
+replicas:
+  - name: backend
+    count: 3
+  - name: frontend
+    count: 3
+  - name: airflow-webserver
+    count: 2
+
+# Patches for production environment
+patchesStrategicMerge:
+  - deployment-patches.yaml
+
+# Resource adjustments for production
+patches:
+  - target:
+      kind: Deployment
+      name: backend
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/memory
+        value: "512Mi"
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/cpu
+        value: "500m"
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/memory
+        value: "1Gi"
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/cpu
+        value: "1000m"
+  - target:
+      kind: Deployment
+      name: airflow-webserver
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/memory
+        value: "1Gi"
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/cpu
+        value: "1000m"
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/memory
+        value: "2Gi"
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/cpu
+        value: "2000m"
+  - target:
+      kind: Deployment
+      name: airflow-scheduler
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/memory
+        value: "1Gi"
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/cpu
+        value: "1000m"
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/memory
+        value: "2Gi"
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/cpu
+        value: "2000m"
+  - target:
+      kind: PersistentVolumeClaim
+      name: postgres-pvc
+    patch: |-
+      - op: replace
+        path: /spec/resources/requests/storage
+        value: "50Gi"
+  - target:
+      kind: HorizontalPodAutoscaler
+      name: backend-hpa
+    patch: |-
+      - op: replace
+        path: /spec/minReplicas
+        value: 3
+      - op: replace
+        path: /spec/maxReplicas
+        value: 20

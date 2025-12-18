@@ -1,0 +1,4 @@
+# file: C:\Users\Michael\AppData\Roaming\Python\Python313\site-packages\skopt\acquisition.py
+# hypothesis_version: 6.148.7
+
+[0.0, 1e-10, 0.01, 0.25, 0.5, 0.75, 1.96, 2.0, 3.0, 4.0, 1000, 'EI', 'EIps', 'LCB', 'MES', 'PI', 'PIps', 'PVRS', 'ignore', 'inf', 'kappa', 'n_min_samples', 'n_thompson', 'ps', 'xi']

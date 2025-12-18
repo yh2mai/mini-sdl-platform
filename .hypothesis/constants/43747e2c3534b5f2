@@ -1,0 +1,4 @@
+# file: G:\mini-sdl-spec\backend\workflows\airflow_client.py
+# hypothesis_version: 6.148.7
+
+[100, '-execution_date', '/', '/health', 'AIRFLOW_URL', 'Accept', 'Content-Type', 'GET', 'PATCH', 'POST', 'admin', 'api', 'application/json', 'conf', 'created_by', 'dag_run_id', 'dag_runs', 'experiment_id', 'experiment_type', 'failed', 'healthy', 'limit', 'metadatabase', 'order_by', 'parameters', 'scheduler', 'simulation', 'state', 'status', 'task_instances', 'triggered_at']

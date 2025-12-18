@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: mini-sdl-platform
+  labels:
+    app: frontend
+    component: ui
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+        component: ui
+    spec:
+      initContainers:
+      - name: wait-for-backend
+        image: busybox:1.35
+        command:
+        - sh
+        - -c
+        - |
+          until nc -z backend-service 8000; do
+            echo "Waiting for backend..."
+            sleep 2
+          done
+      containers:
+      - name: frontend
+        image: mini-sdl-frontend:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          name: http
+        env:
+        - name: REACT_APP_API_URL
+          value: "http://backend-service:8000"
+        - name: REACT_APP_WS_URL
+          value: "ws://backend-service:8000/ws"
+        - name: REACT_APP_ENVIRONMENT
+          valueFrom:
+            configMapKeyRef:
+              name: mini-sdl-config
+              key: REACT_APP_ENVIRONMENT
+        - name: NGINX_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: mini-sdl-config
+              key: NGINX_HOST
+        - name: NGINX_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: mini-sdl-config
+              key: NGINX_PORT
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "100m"
+          limits:
+            memory: "128Mi"
+            cpu: "200m"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-service
+  namespace: mini-sdl-platform
+  labels:
+    app: frontend
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: 80
+    protocol: TCP
+    name: http
+  selector:
+    app: frontend

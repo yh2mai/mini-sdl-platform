@@ -1,0 +1,4 @@
+# file: G:\mini-sdl-spec\backend\simulation\simulator.py
+# hypothesis_version: 6.148.7
+
+[0.05, 0.1, 2.0, '0.000001', '1.0.0', '3k + 6', 'deterministic', 'duration_seconds', 'error', 'error_type', 'formula', 'k', 'result', 'simulation_timestamp', 'simulator_version']

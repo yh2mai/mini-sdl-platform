@@ -1,0 +1,4 @@
+# file: G:\mini-sdl-spec\backend\monitoring\health.py
+# hypothesis_version: 6.148.7
+
+[0.1, 0.9, 200, 1000, 1024, '/', 'Airflow is healthy', 'SELECT 1', 'Z', 'active_connections', 'airflow', 'alive', 'checks', 'cpu_percent', 'database', 'database_unavailable', 'degraded', 'details', 'disabled', 'disk_free_gb', 'disk_percent', 'error', 'healthy', 'memory_available_mb', 'memory_percent', 'message', 'monitoring', 'name', 'not_ready', 'overflow', 'pool_size', 'ready', 'reason', 'response_time_ms', 'status', 'status_code', 'summary', 'system_resources', 'timeout', 'timestamp', 'total_checks', 'unhealthy', 'websocket_manager']

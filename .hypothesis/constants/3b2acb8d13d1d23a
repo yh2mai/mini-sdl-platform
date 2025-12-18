@@ -1,0 +1,4 @@
+# file: C:\Users\Michael\AppData\Roaming\Python\Python313\site-packages\skopt\optimizer\gp.py
+# hypothesis_version: 6.148.7
+
+[0.01, 1.96, 100, 10000, 'GP', 'auto', 'gaussian', 'gp_hedge', 'random']

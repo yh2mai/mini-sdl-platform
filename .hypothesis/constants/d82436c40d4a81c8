@@ -1,0 +1,4 @@
+# file: C:\Users\Michael\AppData\Roaming\Python\Python313\site-packages\skopt\__init__.py
+# hypothesis_version: 6.148.7
+
+['?.?.?', 'BayesSearchCV', 'CPU count:', 'Optimizer', 'P', 'Platform:', 'Python:', 'Space', 'acquisition', 'benchmarks', 'callbacks', 'dummy_minimize', 'dump', 'expected_minimum', 'forest_minimize', 'gbrt_minimize', 'gp_minimize', 'learning', 'load', 'numpy', 'optimizer', 'plots', 'sampler', 'scikit-optimize', 'scipy', 'show_versions', 'sklearn', 'space']

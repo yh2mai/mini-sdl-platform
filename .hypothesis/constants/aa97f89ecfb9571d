@@ -1,0 +1,4 @@
+# file: C:\Users\Michael\AppData\Roaming\Python\Python313\site-packages\skopt\learning\gaussian_process\gpr.py
+# hypothesis_version: 6.148.7
+
+[0.0, 1e-10, 1.0, 'X_train_', '_', '__', 'fixed', 'fmin_l_bfgs_b', 'gaussian', 'ki,kj,ij->k']

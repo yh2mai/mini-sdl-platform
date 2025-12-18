@@ -1,0 +1,4 @@
+# file: G:\mini-sdl-spec\backend\monitoring\metrics.py
+# hypothesis_version: 6.148.7
+
+[0.0, 0.001, 0.005, 0.01, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 2.0, 2.5, 5.0, 10.0, 30.0, 60.0, 120.0, 300.0, 600.0, '0.1.0', 'System information', 'backend', 'component', 'dag_id', 'endpoint', 'error', 'error_type', 'experiment_type', 'message_type', 'method', 'mini-sdl-platform', 'objective', 'operation', 'platform', 'sdl_db_errors_total', 'sdl_system', 'status', 'success', 'task_id', 'version']

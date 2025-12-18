@@ -1,0 +1,62 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: mini-sdl-platform
+
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - secrets.yaml
+  - postgres-deployment.yaml
+  - redis-deployment.yaml
+  - backend-deployment.yaml
+  - airflow-init-job.yaml
+  - airflow-webserver-deployment.yaml
+  - airflow-scheduler-deployment.yaml
+  - frontend-deployment.yaml
+  - ingress.yaml
+  - hpa.yaml
+  - network-policy.yaml
+
+commonLabels:
+  app.kubernetes.io/name: mini-sdl-platform
+  app.kubernetes.io/version: "1.0.0"
+  app.kubernetes.io/managed-by: kustomize
+
+images:
+  - name: mini-sdl-backend
+    newName: your-registry/mini-sdl-backend
+    newTag: latest
+  - name: mini-sdl-airflow
+    newName: your-registry/mini-sdl-airflow
+    newTag: latest
+  - name: mini-sdl-frontend
+    newName: your-registry/mini-sdl-frontend
+    newTag: latest
+
+# ConfigMap generator for dynamic configuration
+configMapGenerator:
+  - name: mini-sdl-config
+    behavior: merge
+    literals:
+      - DEPLOYMENT_DATE=$(date +%Y-%m-%d)
+
+# Secret generator (use with caution, prefer external secret management)
+# secretGenerator:
+#   - name: mini-sdl-secrets
+#     behavior: merge
+#     envs:
+#       - secrets.env
+
+# Patches for environment-specific overrides
+patchesStrategicMerge: []
+
+# JSON patches for fine-grained modifications
+# patches:
+#   - target:
+#       kind: Deployment
+#       name: backend
+#     patch: |-
+#       - op: replace
+#         path: /spec/replicas
+#         value: 3

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: mini-sdl-platform
+  labels:
+    app: mini-sdl-platform
+    environment: production

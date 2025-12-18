@@ -1,0 +1,4 @@
+# file: G:\mini-sdl-spec\backend\ai\optimizer.py
+# hypothesis_version: 6.148.7
+
+[-100.0, 0.0, 0.001, 0.1, 0.3, 0.4, 0.5, 0.7, 0.75, 0.8, 0.9, 1.0, 100.0, '.', '. ', 'EI', 'LCB', 'No data available', 'PI', 'acquisition_function', 'completed', 'confidence_score', 'coverage', 'created_at', 'data_points', 'data_points_used', 'data_quality', 'duplicate_ratio', 'duration_seconds', 'execution_time', 'expected_result', 'func_vals', 'issues', 'k', 'last_updated', 'max_formula_error', 'max_k', 'max_result', 'mean_k', 'mean_result', 'min_data_points', 'min_k', 'min_result', 'model_cache', 'n_calls', 'n_suggestions', 'no_data', 'objective', 'parameter_bounds', 'parameter_range', 'random_state', 'result', 'result_range', 'score', 'status', 'std_k', 'std_result', 'suggested_k', 'timestamp', 'updated']

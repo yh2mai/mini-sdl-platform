@@ -1,0 +1,111 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: airflow-scheduler
+  namespace: mini-sdl-platform
+  labels:
+    app: airflow
+    component: scheduler
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: airflow
+      component: scheduler
+  template:
+    metadata:
+      labels:
+        app: airflow
+        component: scheduler
+    spec:
+      initContainers:
+      - name: wait-for-postgres
+        image: busybox:1.35
+        command:
+        - sh
+        - -c
+        - |
+          until nc -z postgres-service 5432; do
+            echo "Waiting for postgres..."
+            sleep 2
+          done
+      containers:
+      - name: airflow-scheduler
+        image: mini-sdl-airflow:latest
+        imagePullPolicy: IfNotPresent
+        command:
+        - airflow
+        - scheduler
+        env:
+        - name: AIRFLOW__CORE__EXECUTOR
+          valueFrom:
+            configMapKeyRef:
+              name: mini-sdl-config
+              key: AIRFLOW__CORE__EXECUTOR
+        - name: AIRFLOW__DATABASE__SQL_ALCHEMY_CONN
+          valueFrom:
+            secretKeyRef:
+              name: mini-sdl-secrets
+              key: AIRFLOW__DATABASE__SQL_ALCHEMY_CONN
+        - name: AIRFLOW__CORE__FERNET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: mini-sdl-secrets
+              key: AIRFLOW__CORE__FERNET_KEY
+        - name: AIRFLOW__WEBSERVER__SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: mini-sdl-secrets
+              key: AIRFLOW__WEBSERVER__SECRET_KEY
+        - name: AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION
+          valueFrom:
+            configMapKeyRef:
+              name: mini-sdl-config
+              key: AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION
+        - name: AIRFLOW__CORE__LOAD_EXAMPLES
+          valueFrom:
+            configMapKeyRef:
+              name: mini-sdl-config
+              key: AIRFLOW__CORE__LOAD_EXAMPLES
+        - name: AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL
+          valueFrom:
+            configMapKeyRef:
+              name: mini-sdl-config
+              key: AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL
+        - name: AIRFLOW__SCHEDULER__CATCHUP_BY_DEFAULT
+          valueFrom:
+            configMapKeyRef:
+              name: mini-sdl-config
+              key: AIRFLOW__SCHEDULER__CATCHUP_BY_DEFAULT
+        - name: AIRFLOW__LOGGING__LOGGING_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              name: mini-sdl-config
+              key: AIRFLOW__LOGGING__LOGGING_LEVEL
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        livenessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - |
+              airflow jobs check --job-type SchedulerJob --hostname $(hostname)
+          initialDelaySeconds: 60
+          periodSeconds: 30
+          timeoutSeconds: 10
+          failureThreshold: 5
+        volumeMounts:
+        - name: dags
+          mountPath: /opt/airflow/dags
+          readOnly: true
+      volumes:
+      - name: dags
+        configMap:
+          name: airflow-dags
+          optional: true

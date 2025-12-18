@@ -1,0 +1,4 @@
+# file: G:\mini-sdl-spec\backend\data\models.py
+# hypothesis_version: 6.148.7
+
+[0.0, 100, 255, '0.0', '0.000001', 'AuditLog', 'Experiment', 'ExperimentResult', 'WorkflowRun', 'all, delete-orphan', 'audit_log', 'audit_logs', 'cancelled', 'completed', 'confidence_score', 'experiment', 'experiment_results', 'experiments', 'experiments.id', 'failed', 'input_parameter_k', 'k', 'maximize', 'minimize', 'parameters', 'pending', 'result_value', 'results', 'running', 'simulation', 'system', 'workflow_runs']
